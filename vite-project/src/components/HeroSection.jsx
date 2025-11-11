@@ -1,9 +1,37 @@
-import { Play, Users } from "lucide-react"
+import { Play, Users } from "lucide-react";
+import { useState, useEffect } from "react";
+
+const images = [
+  "../../public/Header_image.jpg",
+  "../../public/Header_image2.jpg",
+  "../../public/Header_image3.jpg",
+  "../../public/Header_image4.jpg",
+  "../../public/Header_image5.jpg",
+];
 
 export default function HeroSection() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 5000); // Change every 5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="relative h-[500px] md:h-[600px] overflow-hidden rounded-lg">
-      <img src="../../public/Header_image.jpg" alt="Featured Movie" className="w-full h-full object-cover" />
+      {images.map((img, index) => (
+        <img
+          key={index}
+          src={img}
+          alt="Featured Movie"
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+            index === currentIndex ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
 
       {/* Dark overlay gradient */}
       <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent"></div>
@@ -37,5 +65,5 @@ export default function HeroSection() {
         </div>
       </div>
     </div>
-  )
+  );
 }
