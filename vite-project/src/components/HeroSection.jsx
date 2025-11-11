@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 
 const images = [
   "../../public/Header_image.jpg",
-  "../../public/Header_image2.jpg",
-  "../../public/Header_image3.jpg",
-  "../../public/Header_image4.jpg",
-  "../../public/Header_image5.jpg",
+  "../../public/Header_image2.png",
+  "../../public/Header_image3.png",
+  "../../public/Header_image4.png",
+  "../../public/Header_image5.png",
 ];
 
 export default function HeroSection() {
