@@ -1,4 +1,4 @@
-import { Play, Users } from "lucide-react";
+import { Play, Film } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const images = [
@@ -57,10 +57,11 @@ export default function HeroSection() {
               Play Now
             </button>
 
-            <button className="flex items-center justify-center gap-3 px-8 py-3 bg-white/10 backdrop-blur-md text-white rounded-lg font-bold hover:bg-white/20 transition border border-white/20">
-              <Users size={24} />
-              Watch with Friends
-            </button>
+          <button className="flex items-center justify-center gap-3 px-8 py-3 bg-white/10 backdrop-blur-md text-white rounded-lg font-bold hover:bg-white/20 transition border border-white/20">
+            <Film size={24} /> {/* Movie/Play icon */}
+            Watch Trailer
+          </button>
+
           </div>
         </div>
       </div>
